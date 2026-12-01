@@ -15,9 +15,9 @@ export function Testimonials({ config }: { config: ResolvedSiteConfig }) {
           <h2 className="mt-4 font-heading text-4xl font-semibold tracking-tight sm:text-5xl">{copy.heading}</h2>
         </Reveal>
         <ul className="mt-12 grid gap-5 md:grid-cols-3">
-          {config.testimonials.map((item) => (
-            <li key={item.author}>
-              <figure className="flex h-full flex-col rounded-[var(--radius-brand)] bg-surface p-6 ring-1 ring-line sm:p-8">
+          {config.testimonials.map((item, i) => (
+            <li key={item.author} className="reveal-item" style={{ "--i": i } as React.CSSProperties}>
+              <figure className="lift flex h-full flex-col rounded-[var(--radius-brand)] bg-surface p-6 ring-1 ring-line sm:p-8">
                 <Quote className="size-7 text-accent" aria-hidden />
                 <blockquote className="mt-4 flex-1 text-lg/relaxed">{item.quote}</blockquote>
                 <figcaption className="mt-6 border-t border-line pt-4 text-sm">

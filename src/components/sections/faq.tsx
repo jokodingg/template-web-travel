@@ -15,8 +15,8 @@ export function Faq({ config }: { config: ResolvedSiteConfig }) {
           <h2 className="mt-4 font-heading text-4xl font-semibold tracking-tight sm:text-5xl">{copy.heading}</h2>
         </Reveal>
         <div className="divide-y divide-line border-y border-line">
-          {config.faq.map((item) => (
-            <details key={item.q} className="group py-5">
+          {config.faq.map((item, i) => (
+            <details key={item.q} className="reveal-item group py-5" style={{ "--i": i } as React.CSSProperties}>
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-heading text-lg font-semibold [&::-webkit-details-marker]:hidden">
                 {item.q}
                 <Plus className="size-5 shrink-0 transition group-open:rotate-45 motion-reduce:transition-none" aria-hidden />

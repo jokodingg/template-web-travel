@@ -29,7 +29,7 @@ export function TripCard({ trip, today, locale, currency, copy }: TripCardProps)
   ];
 
   return (
-    <article className="group flex h-full flex-col rounded-[calc(var(--radius-brand)+0.5rem)] bg-surface p-3 ring-1 ring-line">
+    <article className="lift group flex h-full flex-col rounded-[calc(var(--radius-brand)+0.5rem)] bg-surface p-3 ring-1 ring-line">
       <div className="flex items-start justify-between gap-3 px-2 pt-1">
         <div className="min-w-0">
           <h3 className="font-heading text-lg font-semibold tracking-tight">{trip.name}</h3>

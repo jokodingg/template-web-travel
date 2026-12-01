@@ -23,6 +23,6 @@ test("visitor books an open trip and sees a booking code", async ({ page }) => {
   await form.getByLabel("Nomor WhatsApp").fill("081234567890");
   await form.getByRole("button", { name: "Kirim permintaan booking" }).click();
 
-  await expect(page.getByRole("status").filter({ hasText: "Permintaan terkirim" })).toBeVisible();
+  await expect(page.getByRole("status").filter({ hasText: "Ransel siap" })).toBeVisible();
   await expect(page.getByText(/^TR-[A-HJKMNP-Z2-9]{5}$/)).toBeVisible();
 });

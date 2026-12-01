@@ -57,3 +57,115 @@ html {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* ---------- Animasi tambahan ----------
+   Semua animasi hanya berjalan jika pengguna tidak meminta gerak dikurangi. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero: foto zoom pelan (efek Ken Burns). */
+  .hero-zoom {
+    animation: hero-zoom 18s ease-out both;
+  }
+
+  /* Hero: huruf judul naik satu per satu. Jeda diatur lewat --i per huruf. */
+  .hero-letter {
+    display: inline-block;
+    animation: letter-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--i) * 70ms + 150ms);
+  }
+
+  /* Elemen muncul bertahap saat halaman dibuka. Jeda lewat --delay. */
+  .fade-up {
+    animation: fade-up 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  /* Ikon mengambang pelan. */
+  .float {
+    animation: float 4s ease-in-out infinite;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  /* Kartu terangkat saat di-hover. */
+  .lift {
+    transition:
+      transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 0.4s ease;
+  }
+  .lift:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.35);
+  }
+
+  /* Indikator scroll di hero. */
+  .scroll-cue {
+    animation: scroll-cue 1.8s ease-in-out infinite;
+  }
+}
+
+/* Item daftar muncul bergiliran saat masuk viewport (kartu trip, keunggulan, testimoni, FAQ). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal-item {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i, 0) * 6%) entry calc(40% + var(--i, 0) * 6%);
+    }
+  }
+}
+
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.15);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes letter-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em) rotate(4deg);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes scroll-cue {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+}

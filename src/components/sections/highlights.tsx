@@ -8,7 +8,10 @@ export function Highlights({ config }: { config: ResolvedSiteConfig }) {
   const copy = config.copy.highlights;
 
   return (
-    <section id="highlights" className="bg-primary py-20 text-primary-foreground sm:py-28">
+    <section
+      id="highlights"
+      className="bg-primary py-20 text-primary-foreground sm:py-28"
+    >
       <Container>
         <Reveal>
           <Eyebrow className="text-current opacity-60">{copy.eyebrow}</Eyebrow>
@@ -17,12 +20,21 @@ export function Highlights({ config }: { config: ResolvedSiteConfig }) {
           </h2>
         </Reveal>
         <ul className="mt-12 grid gap-px overflow-hidden rounded-[var(--radius-brand)] bg-current/15 sm:grid-cols-2 lg:grid-cols-4">
-          {config.highlights.map((item) => (
-            <li key={item.title} className="bg-primary p-6 sm:p-8">
-              <span className="inline-flex size-12 items-center justify-center rounded-full bg-accent text-accent-foreground">
+          {config.highlights.map((item, i) => (
+            <li
+              key={item.title}
+              className="reveal-item group bg-primary p-6 transition-colors duration-500 hover:bg-white/5 sm:p-8"
+              style={{ "--i": i } as React.CSSProperties}
+            >
+              <span
+                style={{ "--delay": `${i * 400}ms` } as React.CSSProperties}
+                className="float inline-flex size-12 items-center justify-center rounded-full bg-accent text-accent-foreground"
+              >
                 <Icon name={item.icon} className="size-5" />
               </span>
-              <h3 className="mt-6 font-heading text-xl font-semibold">{item.title}</h3>
+              <h3 className="mt-6 font-heading text-xl font-semibold">
+                {item.title}
+              </h3>
               <p className="mt-2 text-sm/relaxed opacity-70">{item.body}</p>
             </li>
           ))}

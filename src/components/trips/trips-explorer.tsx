@@ -34,8 +34,8 @@ export function TripsExplorer({ trips, categories, budgets, locale, currency, ti
 
       {visible.length > 0 ? (
         <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {visible.map((trip) => (
-            <li key={trip.id}>
+          {visible.map((trip, i) => (
+            <li key={trip.id} className="reveal-item" style={{ "--i": i % 3 } as React.CSSProperties}>
               <TripCard trip={trip} today={today} locale={locale} currency={currency} copy={copy} />
             </li>
           ))}
