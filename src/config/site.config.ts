@@ -39,7 +39,7 @@ export const siteConfig = {
       { image: "/images/values-1.jpg", title: "Labuan Bajo", caption: "Berlayar bersama naga purba" },
       { image: "/images/values-2.jpg", title: "Bromo", caption: "Mengejar fajar di lautan pasir" },
       { image: "/images/values-3.jpg", title: "Uluwatu", caption: "Senja dari bibir tebing" },
-      { image: "/images/values-4.jpg", title: "Dieng", caption: "Kabut, candi, dan telaga warna" },
+      { image: "/images/values-4.jpg", title: "Dieng", caption: "Purnama di desa tertinggi Jawa" },
     ],
   },
   tripsSection: {
@@ -145,7 +145,7 @@ export const siteConfig = {
       pricePerPax: 750_000,
       duration: "2H1M",
       image: "/images/trips/dieng.jpg",
-      summary: "Mendaki Sikunir untuk golden sunrise, melihat telaga yang berganti warna, dan mendengar kisah anak gimbal di kompleks candi tertua di Jawa.",
+      summary: "Bermalam di desa tertinggi di Jawa di bawah bulan purnama, mendaki Sikunir untuk golden sunrise, lalu mendengar kisah anak gimbal di kompleks candi tertua di Jawa.",
       departures: [
         { date: "2026-12-20", slotsLeft: 9 },
         { date: "2027-01-24", slotsLeft: 5 },
